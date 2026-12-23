@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autumn Planner</title>
+
+<style>
+:root {
+  --bg: #f5efe5;
+  --paper: #fffdf8;
+  --brown: #70513e;
+  --dark: #49382e;
+  --orange: #c9854e;
+  --light-orange: #f4dfc9;
+  --green: #71845c;
+  --line: #e8dccb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px;
+  background:
+    radial-gradient(circle at top left, #fffaf0, transparent 45%),
+    var(--bg);
+  color: var(--dark);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.container {
+  max-width: 1450px;
+  margin: auto;
+}
+
+/* タイトル */
+header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+header h1 {
+  margin: 0;
+  color: var(--brown);
+  font-family: Georgia, serif;
+  font-size: 35px;
+  letter-spacing: 3px;
+}
+
+header p {
+  margin: 7px 0 0;
+  color: #9b8069;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* 上部の植物エリア */
+.plant-section {
+  width: 100%;
+  min-height: 245px;
+  padding: 20px 35px;
+  margin-bottom: 22px;
+  border: 1px solid #e8d9c5;
+  border-radius: 22px;
+  background:
+    linear-gradient(110deg, #f5e8d5, #fffaf0 50%, #f1e3d0);
+  box-shadow: 0 7px 22px rgba(94, 65, 39, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  overflow: hidden;
+}
+
+.plant-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.plant-info h2 {
+  color: var(--brown);
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.plant-info p {
+  color: #947a64;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.progress-area {
+  margin-top: 15px;
+  max-width: 300px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8a715b;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 20px;
+  background: #e8d9c7;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #8c9a68, #b2a66c);
+  border-radius: 20px;
+  transition: width .5s;
+}
+
+/* 植物イラスト */
+.plant-visual {
+  width: 55%;
+  max-width: 620px;
+  height: 205px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.plant-visual svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* 花のアニメーション */
+.flower-head {
+  transform-origin: 50% 90%;
+  animation: flowerSway 4s ease-in-out infinite;
+}
+
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.flower-head.closed {
+  opacity: 0;
+  transform: scale(.1);
+}
+
+.flower-head.open {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 1s, transform 1s;
+}
+
+/* 下の2カラム */
+.content-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* 共通カード */
+.panel {
+  min-width: 0;
+  min-height: 610px;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid #e8dccb;
+  border-radius: 22px;
+  box-shadow: 0 7px 22px rgba(94, 65, 39, 0.07);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.panel-title h2 {
+  color: var(--brown);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 0;
+}
+
+.panel-title span {
+  font-size: 11px;
+  color: #b49a7d;
+  letter-spacing: 1px;
+}
+
+/* メモ帳 */
+.memo-paper {
+  min-height: 500px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 34px,
+      #eadfce 35px
+    );
+  background-color: #fffdf8;
+  border: 1px solid #eee2d1;
+}
+
+#memo {
+  width: 100%;
+  min-height: 465px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: #594738;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 35px;
+}
+
+#memo::placeholder {
+  color: #c5b5a2;
+}
+
+/* カレンダー */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.month-label {
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--brown);
+}
+
+.month-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+.month-buttons button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fffaf2;
+  color: var(--brown);
+  cursor: pointer;
+}
+
+.month-buttons button:hover {
+  background: var(--light-orange);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 11px;
+  color: #a38a73;
+  padding: 8px 0;
+}
+
+.day {
+  min-width: 0;
+  min-height: 92px;
+  padding: 7px 5px;
+  border: 1px solid #eee4d7;
+  border-radius: 9px;
+  background: #fffefa;
+  cursor: pointer;
+  transition: .2s;
+  overflow: hidden;
+}
+
+.day:hover {
+  background: #fbf0e3;
+  border-color: #d8b48e;
+}
+
+.day.selected {
+  background: #f7e6d3;
+  border: 2px solid #c58c5b;
+}
+
+.day.today .day-number {
+  background: var(--orange);
+  color: white;
+  border-radius: 50%;
+}
+
+.day-number {
+  display: inline-flex;
+  width: 23px;
+  height: 23px;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.day.other-month {
+  opacity: .35;
+}
+
+.day.sunday .day-number {
+  color: #cf8b7a;
+}
+
+.day.saturday .day-number {
+  color: #8293a9;
+}
+
+.event-preview {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: #f3e2cf;
+  color: #76563d;
+  font-size: 10px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-preview.done {
+  text-decoration: line-through;
+  opacity: .55;
+  background: #e8e9dc;
+}
+
+.more-events {
+  color: #a18467;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* 予定入力 */
+.event-area {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 13px;
+  background: #faf4eb;
+}
+
+.event-area h3 {
+  color: var(--brown);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 7px;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #e5d5c2;
+  border-radius: 8px;
+  background: white;
+  color: var(--dark);
+  outline: none;
+}
+
+.input-row input:focus {
+  border-color: #c58c5b;
+}
+
+.add-button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--orange);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-button:hover {
+  background: #b87540;
+}
+
+.event-list {
+  margin-top: 12px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #eadfce;
+  font-size: 13px;
+}
+
+.event-item input[type="checkbox"] {
+  accent-color: #87956c;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.event-item .event-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.event-item.completed .event-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.delete-button {
+  border: none;
+  background: transparent;
+  color: #b78c77;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.empty-message {
+  color: #b7a38e;
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+footer {
+  text-align: center;
+  color: #b49d84;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  margin: 22px 0 5px;
+  letter-spacing: 2px;
+}
+
+/* スマホ対応 */
+@media (max-width: 850px) {
+  body {
+    padding: 15px;
+  }
+
+  .content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    min-height: auto;
+  }
+
+  .memo-paper {
+    min-height: 350px;
+  }
+
+  #memo {
+    min-height: 315px;
+  }
+
+  .plant-section {
+    padding: 18px;
+  }
+
+  .plant-visual {
+    width: 52%;
+  }
+}
+
+@media (max-width: 520px) {
+  header h1 {
+    font-size: 27px;
+  }
+
+  .plant-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .plant-info {
+    text-align: center;
+  }
+
+  .progress-area {
+    margin: 12px auto 0;
+  }
+
+  .plant-visual {
+    width: 100%;
+    height: 170px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .day {
+    min-height: 70px;
+    padding: 4px 2px;
+  }
+
+  .event-preview {
+    font-size: 9px;
+    padding: 2px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>Autumn Planner</h1>
+  <p>GROW YOUR DAYS, ONE BY ONE</p>
+</header>
+
+<!-- 上部：横長の植物エリア -->
+<section class="plant-section">
+
+  <div class="plant-info">
+    <h2 id="plantTitle">My Little Garden</h2>
+    <p id="plantMessage">
+      毎日の予定をひとつずつ達成して、<br>
+      自分だけの花を咲かせよう。
+    </p>
+
+    <div class="progress-area">
+      <div class="progress-label">
+        <span>Growth progress</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 植物のイラスト -->
+  <div class="plant-visual">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="potGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d69b68"/>
+          <stop offset="50%" stop-color="#b87349"/>
+          <stop offset="100%" stop-color="#8e5136"/>
+        </linearGradient>
+
+        <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#a8b987"/>
+          <stop offset="45%" stop-color="#708d5c"/>
+          <stop offset="100%" stop-color="#3f6247"/>
+        </linearGradient>
+
+        <linearGradient id="petalGradient" x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" stop-color="#fff3dc"/>
+          <stop offset="45%" stop-color="#f3c6a5"/>
+          <stop offset="100%" stop-color="#d98f79"/>
+        </linearGradient>
+
+        <linearGradient id="potShadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c88759"/>
+          <stop offset="100%" stop-color="#8b4f37"/>
+        </linearGradient>
+
+        <filter id="softShadow">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+      </defs>
+
+      <!-- 地面の影 -->
+      <ellipse cx="300" cy="202" rx="90" ry="8"
+        fill="#94765a" opacity=".2" filter="url(#softShadow)"/>
+
+      <!-- 茎 -->
+      <path d="M300 158 C294 125 304 95 298 45"
+        stroke="#54734d" stroke-width="7" fill="none"
+        stroke-linecap="round"/>
+
+      <path d="M300 153 C275 125 258 107 236 91"
+        stroke="#54734d" stroke-width="5" fill="none"
+        stroke-linecap="round"/>
+
+      <path d="M301 151 C327 123 344 110 367 95"
+        stroke="#54734d" stroke-width="5" fill="none"
+        stroke-linecap="round"/>
+
+      <!-- 葉っぱ -->
+      <path d="M286 133 C255 90 222 97 229 120
+        C239 145 269 149 286 133Z"
+        fill="url(#leafGradient)"/>
+
+      <path d="M286 133 Q258 116 235 110"
+        stroke="#d4dfb9" stroke-width="1.5" fill="none" opacity=".8"/>
+
+      <path d="M316 132 C342 88 380 91 377 115
+        C374 139 341 150 316 132Z"
+        fill="url(#leafGradient)"/>
+
+      <path d="M319 131 Q348 112 369 105"
+        stroke="#d4dfb9" stroke-width="1.5" fill="none" opacity=".8"/>
+
+      <path d="M291 158 C263 136 239 146 247 163
+        C257 180 281 175 291 158Z"
+        fill="#718d5b"/>
+
+      <path d="M308 158 C337 136 359 147 350 164
+        C339 180 318 175 308 158Z"
+        fill="#718d5b"/>
+
+      <!-- 花のつぼみ -->
+      <g id="bud" opacity="0">
+        <path d="M299 48 C281 38 284 20 298 13
+          C312 19 316 37 299 48Z"
+          fill="#c68a7d"/>
+      </g>
+
+      <!-- 花 -->
+      <g id="flower" class="flower-head closed">
+
+        <!-- 花びらの後ろ側 -->
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(0 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(45 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(90 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(135 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(180 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(225 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(270 300 52)"/>
+        <ellipse cx="300" cy="28" rx="13" ry="26"
+          fill="url(#petalGradient)" transform="rotate(315 300 52)"/>
+
+        <!-- 花びらの陰影 -->
+        <g fill="#c77f6f" opacity=".2">
+          <ellipse cx="300" cy="31" rx="7" ry="20"/>
+          <ellipse cx="300" cy="31" rx="7" ry="20" transform="rotate(60 300 52)"/>
+          <ellipse cx="300" cy="31" rx="7" ry="20" transform="rotate(120 300 52)"/>
+          <ellipse cx="300" cy="31" rx="7" ry="20" transform="rotate(180 300 52)"/>
+          <ellipse cx="300" cy="31" rx="7" ry="20" transform="rotate(240 300 52)"/>
+          <ellipse cx="300" cy="31" rx="7" ry="20" transform="rotate(300 300 52)"/>
+        </g>
+
+        <!-- 花の中心 -->
+        <circle cx="300" cy="52" r="12" fill="#bd873d"/>
+        <circle cx="300" cy="52" r="8" fill="#e4bb62"/>
+        <circle cx="296" cy="49" r="2" fill="#fff0b4" opacity=".8"/>
+        <circle cx="305" cy="55" r="1.5" fill="#9c682f"/>
+
+      </g>
+
+      <!-- 鉢 -->
+      <path d="M245 155 L355 155 L340 202 Q300 212 260 202Z"
+        fill="url(#potGradient)"/>
+
+      <path d="M245 155 L355 155 L351 166 L249 166Z"
+        fill="#d69a6c"/>
+
+      <path d="M260 178 Q300 188 340 178"
+        stroke="#e7b58b" stroke-width="2" fill="none" opacity=".5"/>
+
+      <path d="M264 195 Q300 204 336 195"
+        stroke="#75442f" stroke-width="2" fill="none" opacity=".3"/>
+
+      <!-- 鉢のハイライト -->
+      <path d="M256 168 L268 198"
+        stroke="#f3c39b" stroke-width="3" opacity=".35"
+        stroke-linecap="round"/>
+
+      <!-- 飾りの小さな葉 -->
+      <path d="M150 165 Q132 139 113 157 Q125 177 150 165Z"
+        fill="#899a70" opacity=".55"/>
+      <path d="M448 168 Q468 143 487 162 Q474 182 448 168Z"
+        fill="#899a70" opacity=".55"/>
+
+      <circle cx="130" cy="70" r="3" fill="#d9b58e" opacity=".7"/>
+      <circle cx="470" cy="55" r="4" fill="#d9b58e" opacity=".7"/>
+      <circle cx="430" cy="125" r="2" fill="#d9b58e" opacity=".7"/>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 下部：メモ帳とカレンダー -->
+<main class="content-layout">
+
+  <!-- メモ帳 -->
+  <section class="panel">
+    <div class="panel-title">
+      <h2>My Memo</h2>
+      <span>NOTES</span>
+    </div>
+
+    <div class="memo-paper">
+      <textarea id="memo"
+        placeholder="今日のこと、思いついたこと、忘れたくないことを書いてみよう..."></textarea>
+    </div>
+  </section>
+
+  <!-- カレンダー -->
+  <section class="panel">
+    <div class="panel-title">
+      <h2>Calendar</h2>
+      <span>MY SCHEDULE</span>
+    </div>
+
+    <div class="calendar-header">
+      <div class="month-label" id="monthLabel"></div>
+      <div class="month-buttons">
+        <button id="prevMonth" aria-label="前の月">‹</button>
+        <button id="nextMonth" aria-label="次の月">›</button>
+      </div>
+    </div>
+
+    <div class="calendar" id="calendar">
+      <div class="weekday">日</div>
+      <div class="weekday">月</div>
+      <div class="weekday">火</div>
+      <div class="weekday">水</div>
+      <div class="weekday">木</div>
+      <div class="weekday">金</div>
+      <div class="weekday">土</div>
+    </div>
+
+    <div class="event-area">
+      <h3 id="selectedDateLabel">日付を選択してください</h3>
+
+      <div class="input-row">
+        <input id="eventInput" type="text"
+          placeholder="予定を入力..." maxlength="60">
+        <button class="add-button" id="addButton">追加</button>
+      </div>
+
+      <div class="event-list" id="eventList">
+        <p class="empty-message">カレンダーの日付を選ぶと予定を追加できます。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Make every day bloom.</footer>
+
+</div>
+
+<script>
+// ------------------------------
+// データの読み込み
+// ------------------------------
+
+function loadData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    console.error("データを読み込めませんでした", error);
+    return fallback;
+  }
+}
+
+function saveData(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.error("データを保存できませんでした", error);
+  }
+}
+
+let events = loadData("myCalendarEvents", {});
+
+if (!events || typeof events !== "object" || Array.isArray(events)) {
+  events = {};
+}
+
+// 予定データの形式を確認
+Object.keys(events).forEach(key => {
+  if (!Array.isArray(events[key])) {
+    events[key] = [];
+    return;
+  }
+
+  events[key] = events[key].filter(event =>
+    event &&
+    typeof event === "object" &&
+    typeof event.text === "string"
+  ).map(event => ({
+    id: event.id || Date.now() + Math.random(),
+    text: event.text,
+    done: Boolean(event.done)
+  }));
+});
+
+let memo = loadData("myMemo", "");
+if (typeof memo !== "string") memo = "";
+
+document.getElementById("memo").value = memo;
+
+// ------------------------------
+// 日付の設定
+// ------------------------------
+
+let currentDate = new Date();
+let selectedDate = formatDate(currentDate);
+
+function formatDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+// ------------------------------
+// カレンダー表示
+// ------------------------------
+
+function renderCalendar() {
+  const calendar = document.getElementById("calendar");
+
+  // 曜日表示を残す
+  calendar.innerHTML = `
+    <div class="weekday">日</div>
+    <div class="weekday">月</div>
+    <div class="weekday">火</div>
+    <div class="weekday">水</div>
+    <div class="weekday">木</div>
+    <div class="weekday">金</div>
+    <div class="weekday">土</div>
+  `;
+
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  document.getElementById("monthLabel").textContent =
+    `${year}年 ${month + 1}月`;
+
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+
+  const startDay = firstDay.getDay();
+  const totalDays = lastDay.getDate();
+
+  const previousMonthLastDay = new Date(year, month, 0).getDate();
+
+  const todayKey = formatDate(new Date());
+
+  // 6週間分のマスを作成
+  for (let i = 0; i < 42; i++) {
+    let date;
+    let otherMonth = false;
+
+    if (i < startDay) {
+      date = new Date(year, month - 1,
+        previousMonthLastDay - startDay + i + 1);
+      otherMonth = true;
+    } else if (i >= startDay + totalDays) {
+      date = new Date(year, month + 1,
+        i - startDay - totalDays + 1);
+      otherMonth = true;
+    } else {
+      date = new Date(year, month, i - startDay + 1);
+    }
+
+    const dateKey = formatDate(date);
+    const day = document.createElement("div");
+
+    day.className = "day";
+
+    if (otherMonth) day.classList.add("other-month");
+    if (dateKey === todayKey) day.classList.add("today");
+    if (dateKey === selectedDate) day.classList.add("selected");
+
+    if (date.getDay() === 0) day.classList.add("sunday");
+    if (date.getDay() === 6) day.classList.add("saturday");
+
+    const number = document.createElement("div");
+    number.className = "day-number";
+    number.textContent = date.getDate();
+    day.appendChild(number);
+
+    // 日付の中に予定を表示
+    const dayEvents = events[dateKey] || [];
+
+    dayEvents.slice(0, 3).forEach(event => {
+      const preview = document.createElement("div");
+      preview.className = "event-preview";
+
+      if (event.done) preview.classList.add("done");
+
+      preview.textContent = event.text;
+      day.appendChild(preview);
+    });
+
+    if (dayEvents.length > 3) {
+      const more = document.createElement("div");
+      more.className = "more-events";
+      more.textContent = `+${dayEvents.length - 3}件`;
+      day.appendChild(more);
+    }
+
+    day.addEventListener("click", () => {
+      selectDate(dateKey);
+    });
+
+    calendar.appendChild(day);
+  }
+}
+
+// ------------------------------
+// 日付選択
+// ------------------------------
+
+function selectDate(dateKey) {
+  selectedDate = dateKey;
+
+  const date = new Date(dateKey + "T00:00:00");
+
+  currentDate = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    1
+  );
+
+  renderCalendar();
+  renderEvents();
+}
+
+// ------------------------------
+// 予定の追加
+// ------------------------------
+
+function addEvent() {
+  const input = document.getElementById("eventInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  if (!events[selectedDate]) {
+    events[selectedDate] = [];
+  }
+
+  events[selectedDate].push({
+    id: Date.now() + Math.random(),
+    text: text,
+    done: false
+  });
+
+  saveData("myCalendarEvents", events);
+
+  input.value = "";
+  input.focus();
+
+  renderCalendar();
+  renderEvents();
+  updatePlant();
+}
+
+// ------------------------------
+// 予定一覧の表示
+// ------------------------------
+
+function renderEvents() {
+  const list = document.getElementById("eventList");
+  const label = document.getElementById("selectedDateLabel");
+
+  const date = new Date(selectedDate + "T00:00:00");
+
+  label.textContent =
+    `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日の予定`;
+
+  list.innerHTML = "";
+
+  const dayEvents = events[selectedDate] || [];
+
+  if (dayEvents.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "まだ予定はありません。";
+    list.appendChild(empty);
+    return;
+  }
+
+  dayEvents.forEach(event => {
+    const item = document.createElement("div");
+    item.className = "event-item";
+
+    if (event.done) item.classList.add("completed");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = event.done;
+    checkbox.setAttribute("aria-label", event.text + "を完了にする");
+
+    checkbox.addEventListener("change", () => {
+      toggleEvent(event.id);
+    });
+
+    const text = document.createElement("span");
+    text.className = "event-text";
+    text.textContent = event.text;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "×";
+    deleteButton.setAttribute("aria-label", event.text + "を削除");
+
+    deleteButton.addEventListener("click", () => {
+      deleteEvent(event.id);
+    });
+
+    item.appendChild(checkbox);
+    item.appendChild(text);
+    item.appendChild(deleteButton);
+
+    list.appendChild(item);
+  });
+}
+
+// ------------------------------
+// 完了・削除
+// ------------------------------
+
+function toggleEvent(id) {
+  const dayEvents = events[selectedDate] || [];
+
+  const event = dayEvents.find(item => item.id === id);
+
+  if (event) {
+    event.done = !event.done;
+  }
+
+  saveData("myCalendarEvents", events);
+
+  renderCalendar();
+  renderEvents();
+  updatePlant();
+}
+
+function deleteEvent(id) {
+  events[selectedDate] =
+    (events[selectedDate] || []).filter(item => item.id !== id);
+
+  saveData("myCalendarEvents", events);
+
+  renderCalendar();
+  renderEvents();
+  updatePlant();
+}
+
+// ------------------------------
+// 植物の成長
+// ------------------------------
+
+function updatePlant() {
+  const allEvents = Object.values(events).flat();
+
+  const total = allEvents.length;
+  const completed = allEvents.filter(event => event.done).length;
+
+  const percentage = total === 0
+    ? 0
+    : Math.round(completed / total * 100);
+
+  document.getElementById("progressText").textContent =
+    `${percentage}%`;
+
+  document.getElementById("progressFill").style.width =
+    `${percentage}%`;
+
+  const title = document.getElementById("plantTitle");
+  const message = document.getElementById("plantMessage");
+
+  const flower = document.getElementById("flower");
+  const bud = document.getElementById("bud");
+
+  if (total === 0) {
+    title.textContent = "My Little Garden";
+    message.innerHTML =
+      "毎日の予定をひとつずつ達成して、<br>自分だけの花を咲かせよう。";
+
+    flower.classList.remove("open");
+    flower.classList.add("closed");
+    bud.style.opacity = "0";
+  } else if (completed === total) {
+    title.textContent = "Your Flower Has Bloomed!";
+    message.innerHTML =
+      "すべての予定を達成したね。<br>きれいな花が咲いたよ！";
+
+    flower.classList.remove("closed");
+    flower.classList.add("open");
+    bud.style.opacity = "0";
+  } else {
+    title.textContent = "Growing Every Day";
+    message.innerHTML =
+      "あと少し！毎日の積み重ねが、<br>きれいな花につながっていくよ。";
+
+    flower.classList.remove("open");
+    flower.classList.add("closed");
+    bud.style.opacity = "1";
+  }
+}
+
+// ------------------------------
+// メモの自動保存
+// ------------------------------
+
+document.getElementById("memo").addEventListener("input", event => {
+  saveData("myMemo", event.target.value);
+});
+
+// ------------------------------
+// ボタンの操作
+// ------------------------------
+
+document.getElementById("addButton").addEventListener("click", addEvent);
+
+document.getElementById("eventInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    addEvent();
+  }
+});
+
+document.getElementById("prevMonth").addEventListener("click", () => {
+  currentDate.setMonth(currentDate.getMonth() - 1);
+  renderCalendar();
+});
+
+document.getElementById("nextMonth").addEventListener("click", () => {
+  currentDate.setMonth(currentDate.getMonth() + 1);
+  renderCalendar();
+});
+
+// ------------------------------
+// 最初の表示
+// ------------------------------
+
+renderCalendar();
+renderEvents();
+updatePlant();
+
+</script>
+</body>
+</html>
